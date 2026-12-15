@@ -6,184 +6,154 @@
 <title>Clips — כתוביות</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;700;900&family=Heebo:wght@300;400;700;900&family=Assistant:wght@400;700&family=Inter:wght@400;600&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;700;900&family=Heebo:wght@300;400;700;900&family=Inter:wght@400;600&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#0a0a0b;--ink-2:#101012;--line:#232327;--line-2:#2e2e33;--fg:#f4f4f2;--fg-2:#d5d5d2;--muted:#8d8d94;--lime:#c9f24e;--paper:#f4f4f2}
+:root{--ink:#0a0a0b;--ink-2:#101012;--line:#232327;--line-2:#2e2e33;--fg:#f4f4f2;--muted:#8d8d94;--lime:#c9f24e}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--ink);color:var(--fg);font-family:"Heebo","Inter",sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5}
 .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
-section{padding:clamp(36px,6vw,64px) 0;border-bottom:1px solid var(--line)}
-.eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
-h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(30px,6vw,60px);line-height:1.1}
+section{padding:clamp(32px,5vw,56px) 0;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(28px,5.6vw,54px);line-height:1.12}
 h1 em{font-style:normal;color:var(--muted);font-weight:400}
-.lead{color:var(--fg-2);font-size:clamp(15px,2.2vw,18px);line-height:1.7;margin-top:16px;max-width:44ch}
-.stamp{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--muted);direction:ltr}
-.strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:28px}
-@media(min-width:700px){.strip{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(min-width:1000px){.strip{grid-template-columns:repeat(6,minmax(0,1fr))}}
-.frame{aspect-ratio:9/16;border-radius:12px;overflow:hidden;position:relative;background:radial-gradient(130% 90% at 50% 0%,#25252b,#121215 55%,#0b0b0d);border:1px solid var(--line);display:flex;flex-direction:column;justify-content:flex-end;container-type:inline-size}
-.cap{position:relative;padding:0 8% 17%;text-align:center;font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(12px,7.2cqw,19px);line-height:1.28;color:#fff}
-.cap span{opacity:.42;transition:opacity .1s linear,color .1s linear}
-.tile b{display:block;margin-top:8px;font-size:11px;font-weight:400;color:var(--muted)}
-/* families */
-.f-accent-word .cap span.live{color:var(--lime);opacity:1}
-.f-box .cap span.live{background:var(--lime);color:#0a0a0b;opacity:1}
-.f-outline .cap{-webkit-text-stroke:.7px #fff;color:transparent}
+.lead{color:#d5d5d2;font-size:clamp(14px,2vw,17px);line-height:1.7;margin-top:14px;max-width:44ch}
+.stamp{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--muted);direction:ltr}
+.frame{aspect-ratio:9/16;border-radius:10px;overflow:hidden;position:relative;background:radial-gradient(130% 90% at 50% 0%,#25252b,#121215 55%,#0b0b0d);border:1px solid var(--line);display:flex;flex-direction:column;justify-content:flex-end;container-type:inline-size}
+.cap{position:relative;padding:0 8% 17%;text-align:center;font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(11px,7cqw,18px);line-height:1.3;color:#fff}
+.cap span{opacity:.4}
+.cap span.live{opacity:1}
+.tile b{display:block;margin-top:7px;font-size:10px;font-weight:400;color:var(--muted);line-height:1.35}
+/* family */
+.f-accent-word .cap span.live{color:var(--lime)}
+.f-box .cap span.live{background:var(--lime);color:#0a0a0b}
+.f-outline .cap{-webkit-text-stroke:.6px #fff;color:transparent}
 .f-outline .cap span.live{color:var(--lime);-webkit-text-stroke:0}
-.f-plate .cap{background:rgba(10,10,11,.72);padding-top:8px;border-radius:6px;margin:0 4% 17%;padding-inline:6px}
-.f-shadow .cap{text-shadow:0 2px 0 #000,0 0 14px rgba(0,0,0,.85)}
-.f-backdrop-band .frame:after{content:"";position:absolute;left:0;right:0;bottom:12%;height:26%;background:rgba(10,10,11,.7)}
-.f-stacked .cap{font-size:clamp(11px,6cqw,16px)}
-.f-duotone .cap span{color:#9ad1ff;opacity:.5}
-.f-duotone .cap span.live{color:var(--lime);opacity:1}
-/* palettes */
-.p-inverted .cap span{color:#0a0a0b;opacity:.5}
+.f-plate .cap{background:rgba(10,10,11,.74);border-radius:5px;margin:0 5% 17%;padding:6px 4px 0}
+.f-shadow .cap{text-shadow:0 2px 0 #000,0 0 12px rgba(0,0,0,.85)}
+.f-backdrop-band .frame::after{content:"";position:absolute;left:0;right:0;bottom:10%;height:24%;background:rgba(10,10,11,.72)}
+.f-duotone .cap span{color:#93cdf5}
+.f-duotone .cap span.live{color:var(--lime)}
+/* palette */
 .p-inverted .frame{background:#efefe9}
-.p-inverted .cap span.live{color:#0a0a0b;opacity:1;background:var(--lime)}
+.p-inverted .cap span{color:#101014;opacity:.45}
+.p-inverted .cap span.live{color:#0a0a0b;opacity:1}
 .p-warm .cap span.live{color:#ffb26b}
 .p-cool .cap span.live{color:#7fd8ff}
-.p-high-contrast .cap span{text-shadow:0 0 0 #000,0 2px 6px rgba(0,0,0,.9)}
-.p-high-contrast .cap span.live{color:#fff;text-decoration:underline;text-decoration-color:var(--lime);text-underline-offset:.16em;text-decoration-thickness:.09em;opacity:1}
-.p-mono .cap span.live{color:#fff;opacity:1;font-weight:900}
-/* positions */
+.p-mono .cap span.live{color:#fff;font-weight:900}
+.p-high-contrast .cap span{text-shadow:0 2px 6px rgba(0,0,0,.95)}
+.p-high-contrast .cap span.live{color:#fff}
+/* highlight */
+.h-weight .cap span.live{font-weight:900}
+.h-scale .cap span.live{font-size:1.16em}
+.h-underline .cap span.live{text-decoration:underline;text-decoration-color:var(--lime);text-underline-offset:.14em;text-decoration-thickness:.08em}
+.h-marker .cap span.live{background:rgba(201,242,78,.26);box-shadow:0 0 0 .18em rgba(201,242,78,.26)}
+.h-none .cap span.live{color:inherit;font-weight:inherit}
+/* position */
 .pos-top .frame{justify-content:flex-start}
-.pos-top .cap{padding:13% 8% 0}
+.pos-top .cap{padding:12% 8% 0}
 .pos-middle .frame{justify-content:center}
 .pos-middle .cap{padding:0 8%}
 /* controls */
-.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
-select,input{background:var(--ink-2);color:var(--fg);border:1px solid var(--line-2);border-radius:7px;padding:9px 11px;font:400 13px "Heebo",sans-serif}
-input{min-width:170px}
-.count{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--lime);direction:ltr}
-.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;margin-top:22px}
-.wall .cap{font-size:clamp(9px,6.4cqw,13px)}
-.wall .tile b{font-size:9.5px;line-height:1.3;word-break:break-word}
-.more{display:inline-block;margin-top:22px;background:none;border:1px solid var(--line-2);color:var(--fg);border-radius:8px;padding:11px 18px;font:400 14px "Heebo",sans-serif;cursor:pointer}
-footer{padding:22px 0 38px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.controls{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+select,input{background:var(--ink-2);color:var(--fg);border:1px solid var(--line-2);border-radius:7px;padding:8px 10px;font:400 12.5px "Heebo",sans-serif}
+input{min-width:150px}
+.count{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--lime);direction:ltr}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:9px;margin-top:20px}
+.wall .cap{font-size:clamp(8px,6.2cqw,12px)}
+.wall .tile b{font-size:9px}
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:24px}
+@media(min-width:700px){.feat{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1000px){.feat{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.feat .cap{font-size:clamp(12px,7cqw,18px)}
+.more{display:inline-block;margin-top:20px;background:none;border:1px solid var(--line-2);color:var(--fg);border-radius:8px;padding:10px 16px;font:400 13.5px "Heebo",sans-serif;cursor:pointer}
+footer{padding:20px 0 34px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:11.5px;color:var(--muted)}
 </style>
 </head>
 <body>
-<div class="wrap" style="padding-top:22px;display:flex;justify-content:space-between;align-items:center">
+<div class="wrap" style="padding-top:20px;display:flex;justify-content:space-between;align-items:center">
   <span class="stamp" style="color:var(--lime);letter-spacing:.3em">CLIPS</span>
   <span class="stamp">CAPTIONS · 15.12.2026</span>
 </div>
 
 <section><div class="wrap">
   <div class="eyebrow">כתוביות</div>
-  <h1>אותה שורה.<br><em>מאות טיפולים, אפס ניחושים.</em></h1>
-  <p class="lead">כל סגנון מציג את עצמו על השורה עצמה. שש מובחרות קודם, ומתחתן קטלוג שלם עם סינון.</p>
+  <h1>אותה שורה.<br><em>כל ציר משנה את מה שרואים.</em></h1>
+  <p class="lead">שש מובחרות ראשונות, ומתחתן קטלוג שנבנה משילובים אמיתיים: משפחה, פלטה, הדגשה, מיקום וקצב.</p>
 </div></section>
 
 <section><div class="wrap">
   <div class="eyebrow">שש מובחרות</div>
-  <div class="strip" id="featured"></div>
+  <div class="feat" id="featured"></div>
 </div></section>
 
 <section><div class="wrap">
   <div class="eyebrow">הקטלוג</div>
   <div class="controls">
-    <select id="fam">
-      <option value="all">כל המשפחות</option>
-      <option value="plain">פשוט</option><option value="accent-word">מילה בצבע</option>
-      <option value="box">מילה בקופסה</option><option value="outline">חלול</option>
-      <option value="plate">רקע עומד</option><option value="shadow">הצל</option>
-      <option value="backdrop-band">פס רקע</option><option value="stacked">שורות</option>
-      <option value="duotone">דו גוון</option>
-    </select>
-    <select id="pal">
-      <option value="all">כל הפלטות</option>
-      <option value="brand">מותג</option><option value="mono">מונוכרום</option>
-      <option value="inverted">הפוכה</option><option value="warm">חמה</option>
-      <option value="cool">קרה</option><option value="high-contrast">ניגוד גבוה</option>
-    </select>
-    <input id="q" placeholder="חיפוש סגנון" />
+    <select id="fam"><option value="all">כל המשפחות</option></select>
+    <select id="pal"><option value="all">כל הפלטות</option></select>
+    <select id="hl"><option value="all">כל ההדגשות</option></select>
+    <select id="pos"><option value="all">כל המיקומים</option></select>
     <span class="count" id="count">—</span>
   </div>
   <div class="wall" id="wall"></div>
   <button class="more" id="more">הצג עוד</button>
 </div></section>
 
-<div class="wrap"><footer>
-  <span class="stamp">CLIPS</span>
-  <span>עמוד תצוגה. מה שרואים כאן הוא מה שהקובץ יכיל.</span>
-</footer></div>
+<div class="wrap"><footer><span class="stamp">CLIPS</span><span>עמוד תצוגה. מה שרואים כאן הוא מה שהקובץ יכיל.</span></footer></div>
 
 <script>
-const LINE = ["אבל","הרעיון","הזה","משנה","את","הכל"];
-const FAMILIES = ["plain","accent-word","box","outline","plate","shadow","backdrop-band","stacked","duotone"];
-const PALETTES = ["brand","mono","inverted","warm","cool","high-contrast"];
-const HIGHLIGHTS = ["colour","weight","scale","underline","marker","none"];
-const POSITIONS = ["top","middle","bottom"];
-const RHYTHMS = ["word","two-words","line"];
-const LABEL = { "accent-word":"מילה בצבע", box:"מילה בקופסה", outline:"חלול", plate:"רקע עומד", shadow:"הצל", "backdrop-band":"פס רקע", stacked:"שורות", duotone:"דו גוון", plain:"פשוט" };
+const LINE=["אבל","הרעיון","הזה","משנה","את","הכל"];
+const FAM=[["plain","פשוט"],["accent-word","מילה בצבע"],["box","מילה בקופסה"],["outline","חלול"],["plate","רקע עומד"],["shadow","הצל"],["backdrop-band","פס רקע"],["duotone","דו גוון"]];
+const PAL=[["brand","מותג"],["mono","מונוכרום"],["inverted","הפוכה"],["warm","חמה"],["cool","קרה"],["high-contrast","ניגוד גבוה"]];
+const HL=[["colour","צבע"],["weight","משקל"],["scale","גודל"],["underline","קו תחתון"],["marker","מרקר"],["none","ללא"]];
+const POS=[["top","למעלה"],["middle","אמצע"],["bottom","למטה"]];
+const RHY=["word","two-words","line"];
 
-const all = [];
-for (const f of FAMILIES) for (const p of PALETTES) for (const h of HIGHLIGHTS) for (const pos of POSITIONS) for (const r of RHYTHMS) {
-  if (f === "plate" ) { /* still legal, gets a surface by default */ }
-  if ((f === "outline" || f === "duotone") && h === "marker") continue;
-  if (p === "inverted" && pos === "top") continue;
-  if (f === "stacked" && r === "line") continue;
-  all.push({ f, p, h, pos, r, id: `${f}.${p}.${h}.${pos}.${r}` });
+const FAMSEL=document.getElementById("fam"), PALSEL=document.getElementById("pal"), HLSEL=document.getElementById("hl"), POSSEL=document.getElementById("pos");
+FAM.forEach(([v,l])=>FAMSEL.insertAdjacentHTML("beforeend",`<option value="${v}">${l}</option>`));
+PAL.forEach(([v,l])=>PALSEL.insertAdjacentHTML("beforeend",`<option value="${v}">${l}</option>`));
+HL.forEach(([v,l])=>HLSEL.insertAdjacentHTML("beforeend",`<option value="${v}">${l}</option>`));
+POS.forEach(([v,l])=>POSSEL.insertAdjacentHTML("beforeend",`<option value="${v}">${l}</option>`));
+
+const all=[];
+for(const [f,fl] of FAM) for(const [p,pl] of PAL) for(const [h,hl] of HL) for(const [pos,posl] of POS) for(const r of RHY){
+  if((f==="outline"||f==="duotone")&&h==="marker") continue;
+  if(p==="inverted"&&pos==="top") continue;
+  if(f==="stacked"&&r==="line") continue;
+  all.push({f,fl,p,pl,h,hl,pos,posl,r});
 }
 
-const FEATURED = ["plain","accent-word","box","outline","plate","shadow"];
-
-function tile(s, i) {
-  const liveIdx = 2;
-  const spans = LINE.map((w, j) => `<span class="${j === liveIdx ? "live" : ""}">${w}</span>`).join(" ");
-  const cls = `tile f-${s.f} p-${s.p} pos-${s.pos}`;
-  return `<div class="${cls}" data-i="${i}"><div class="frame"><div class="cap" dir="rtl">${spans}</div></div><b>${LABEL[s.f]} · ${s.p} · ${s.pos}</b></div>`;
+function liveSet(r){ if(r==="line") return [0,1,2,3,4,5]; if(r==="two-words") return [2,3]; return [2]; }
+function tile(s){
+  const live=liveSet(s.r);
+  const spans=LINE.map((w,i)=>`<span class="${live.includes(i)?"live":""}">${w}</span>`).join(" ");
+  return `<div class="tile f-${s.f} p-${s.p} h-${s.h} pos-${s.pos}"><div class="frame"><div class="cap" dir="rtl">${spans}</div></div><b>${s.fl} · ${s.pl} · ${s.hl} · ${s.posl}</b></div>`;
 }
 
-const featuredEl = document.getElementById("featured");
-featuredEl.innerHTML = FEATURED.map((f, i) => tile({ f, p: "brand", h: "colour", pos: "bottom", r: "word" }, `feat-${i}`)).join("");
+const FEAT=["plain","accent-word","box","outline","plate","shadow"];
+document.getElementById("featured").innerHTML=FEAT.map(f=>{
+  const meta=FAM.find(x=>x[0]===f);
+  return tile({f,fl:meta[1],p:"brand",pl:"מותג",h:"colour",hl:"צבע",pos:"bottom",posl:"למטה",r:"word"});
+}).join("");
 
-const wall = document.getElementById("wall");
-const countEl = document.getElementById("count");
-let shown = 0;
-const STEP = 60;
-function filtered() {
-  const f = document.getElementById("fam").value;
-  const p = document.getElementById("pal").value;
-  const q = document.getElementById("q").value.trim();
-  return all.filter((s) =>
-    (f === "all" || s.f === f) &&
-    (p === "all" || s.p === p) &&
-    (!q || LABEL[s.f].includes(q) || s.p.includes(q) || s.pos.includes(q))
-  );
+const wall=document.getElementById("wall"), countEl=document.getElementById("count"), moreBtn=document.getElementById("more");
+let shown=0; const STEP=72;
+function filtered(){
+  const f=FAMSEL.value,p=PALSEL.value,h=HLSEL.value,pos=POSSEL.value;
+  return all.filter(s=>(f==="all"||s.f===f)&&(p==="all"||s.p===p)&&(h==="all"||s.h===h)&&(pos==="all"||s.pos===pos));
 }
-function render(reset) {
-  const list = filtered();
-  if (reset) { wall.innerHTML = ""; shown = 0; }
-  countEl.textContent = `${list.length} styles`;
-  const slice = list.slice(shown, shown + STEP);
-  wall.insertAdjacentHTML("beforeend", slice.map((s) => tile(s, s.id)).join(""));
-  shown += slice.length;
-  document.getElementById("more").style.display = shown >= list.length ? "none" : "inline-block";
+function render(reset){
+  const list=filtered();
+  if(reset){ wall.innerHTML=""; shown=0; }
+  countEl.textContent=`${list.length} סגנונות`;
+  const slice=list.slice(shown,shown+STEP);
+  wall.insertAdjacentHTML("beforeend",slice.map(tile).join(""));
+  shown+=slice.length;
+  moreBtn.style.display=shown>=list.length?"none":"inline-block";
 }
-["fam","pal"].forEach((id) => document.getElementById(id).addEventListener("change", () => render(true)));
-let t; document.getElementById("q").addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => render(true), 180); });
- document.getElementById("more").addEventListener("click", () => render(false));
+[FAMSEL,PALSEL,HLSEL,POSSEL].forEach(el=>el.addEventListener("change",()=>render(true)));
+moreBtn.addEventListener("click",()=>render(false));
 render(true);
-
-/* animate the active word only on hover, so hundreds of tiles cost nothing */
-wall.addEventListener("mouseover", (e) => {
-  const tile = e.target.closest(".tile"); if (!tile) return;
-  const spans = tile.querySelectorAll(".cap span");
-  let i = 0;
-  clearInterval(tile._timer);
-  tile._timer = setInterval(() => {
-    spans.forEach((s) => s.classList.remove("live"));
-    if (spans[i % spans.length]) spans[i % spans.length].classList.add("live");
-    i++;
-  }, 420);
-});
-wall.addEventListener("mouseout", (e) => {
-  const tile = e.target.closest(".tile"); if (!tile) return;
-  clearInterval(tile._timer);
-  const spans = tile.querySelectorAll(".cap span");
-  spans.forEach((s, j) => s.classList.toggle("live", j === 2));
-});
 </script>
 </body>
 </html>
