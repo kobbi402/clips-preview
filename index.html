@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clips — תצוגה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Heebo:wght@300;400;700;900&family=Inter:wght@300;400;600&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0a0a0b; --ink-2:#101012; --line:#232327;
+  --fg:#f4f4f2; --fg-2:#d8d8d5; --muted:#8f8f96;
+  --lime:#c9f24e; --paper:#f4f4f2;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--ink); color:var(--fg);
+  font-family:"Heebo","Inter",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased; line-height:1.5;
+}
+.ltr{direction:ltr;text-align:left}
+.num{direction:ltr;unicode-bidi:isolate;font-family:"IBM Plex Mono",monospace}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+section{padding:clamp(40px,7vw,72px) 0;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
+h1{
+  font-family:"Frank Ruhl Libre",serif; font-weight:500;
+  font-size:clamp(34px,7.2vw,74px); line-height:1.08; letter-spacing:-.01em;
+}
+h1 em{font-style:normal;color:var(--muted)}
+.lead{color:var(--fg-2);font-size:clamp(16px,2.4vw,20px);line-height:1.7;margin-top:20px;max-width:34ch}
+.actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:30px}
+.btn{
+  background:var(--lime);color:#0a0a0b;border:0;border-radius:8px;
+  padding:14px 22px;font:700 15px/1 "Heebo",sans-serif;cursor:pointer
+}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line);font-weight:400}
+.stamp{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted);direction:ltr}
+
+/* caption stage */
+.stage{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start;margin-top:36px}
+.frame{
+  width:min(300px,72vw); aspect-ratio:9/16; border-radius:14px; position:relative;
+  background:
+    radial-gradient(120% 80% at 50% 0%, #24242a 0%, #111114 55%, #0b0b0d 100%);
+  border:1px solid var(--line); overflow:hidden; display:flex; flex-direction:column; justify-content:flex-end;
+}
+.frame:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.02) 0 1px,transparent 1px 4px);pointer-events:none}
+.cap{padding:0 20px 54px;text-align:center;position:relative}
+.cap p{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(19px,5vw,26px);line-height:1.32;color:#fff}
+.cap .on{color:var(--lime_is_unused, #c9f24e)}
+.cap .on{color:var(--lime)}
+.cap .en{font-family:"Inter",sans-serif;font-weight:600;font-size:clamp(16px,4.2vw,21px);direction:ltr}
+.cap .t{margin-top:14px;font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--muted);letter-spacing:.08em;direction:ltr}
+.spec{margin-top:12px;font-size:11.5px;color:var(--muted);max-width:300px}
+
+/* styles strip */
+.strip{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px;margin-top:34px;scrollbar-width:thin}
+.tile{
+  flex:0 0 clamp(96px,22vw,132px); aspect-ratio:9/16; border-radius:10px;
+  border:1px solid var(--line); display:flex; align-items:flex-end; padding:10px;
+  position:relative; overflow:hidden
+}
+.tile span{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:13px;line-height:1.25;color:#fff;position:relative}
+.t-plain{background:#141418}
+.t-accent{background:#141418}
+.t-accent span{background:var(--lime);color:#0a0a0b;padding:1px 4px;box-decoration-break:clone}
+.t-outline{background:#141418}
+.t-outline span{-webkit-text-stroke:.8px #fff;color:transparent}
+.t-shadow{background:#141418}
+.t-shadow span{text-shadow:0 2px 0 #000,0 0 12px rgba(0,0,0,.8)}
+.t-light{background:var(--paper)}
+.t-light span{color:#0a0a0b}
+.t-green{background:#1a2a0e}
+.t-green span{color:var(--lime)}
+.tile small{position:absolute;top:8px;inset-inline-start:8px;font-size:9px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+
+/* palette + type */
+.cols{display:grid;grid-template-columns:1fr;gap:36px;margin-top:30px}
+@media(min-width:820px){.cols{grid-template-columns:1fr 1fr}}
+.sw{display:flex;gap:10px;flex-wrap:wrap}
+.chip{width:108px}
+.chip i{display:block;height:56px;border-radius:8px;border:1px solid var(--line)}
+.chip b{display:block;font-size:11px;font-weight:400;color:var(--muted);margin-top:6px;letter-spacing:.06em}
+.type-sample{font-family:"Frank Ruhl Libre",serif;font-size:clamp(24px,4vw,34px);line-height:1.2;margin-top:10px}
+.type-latin{font-family:"Inter",sans-serif;font-weight:600;font-size:16px;color:var(--fg-2);margin-top:8px}
+.not{margin-top:16px}
+.not li{list-style:none;color:var(--muted);font-size:14.5px;padding:7px 0;border-bottom:1px solid var(--line)}
+.not li:last-child{border:0}
+footer{padding:26px 0 40px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+
+<header><div class="wrap" style="padding-top:26px;display:flex;justify-content:space-between;align-items:center">
+  <span class="stamp" style="color:var(--lime);letter-spacing:.28em">CLIPS</span>
+  <span class="stamp">DESIGN PREVIEW · 15.12.2026</span>
+</div></header>
+
+<section><div class="wrap">
+  <div class="eyebrow">עברית · RTL</div>
+  <h1>שיעור שלם נכנס.<br><em>קליפ שנגמר על מחשבה שלמה.</em></h1>
+  <p class="lead">עברית ואנגלית באותה הקלטה, כתוביות שנשברות כמו שעברית נשברת, וקטע שעומד בפני עצמו גם בלי ההתחלה.</p>
+  <div class="actions">
+    <button class="btn">העלה סרטון</button>
+    <button class="btn ghost">ראה קליפ לדוגמה</button>
+    <span class="stamp"><span class="num">1080×1920</span> · <span class="num">HE/EN</span></span>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="eyebrow">English · LTR</div>
+  <div class="ltr">
+    <h1>A full lesson in.<br><em>A clip that ends on a complete thought.</em></h1>
+    <p class="lead">Hebrew and English in one recording, captions that break the way Hebrew breaks, and a cut that stands alone without the beginning.</p>
+    <div class="actions">
+      <button class="btn">Upload a video</button>
+      <button class="btn ghost">See a sample clip</button>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="eyebrow">הכתובית, בגודל שהיא נשרפת</div>
+  <div class="stage">
+    <div>
+      <div class="frame">
+        <div class="cap" dir="rtl">
+          <p>אבל הרעיון <span class="on">הזה</span> משנה את<br>כל מה שחשבנו עליו</p>
+          <div class="t">00:12.400 — 00:14.100</div>
+        </div>
+      </div>
+      <p class="spec">שורה אחת מתוך קליפ. המילה הפעילה מודגשת בצבע, לא בקופסה.</p>
+    </div>
+    <div>
+      <div class="frame">
+        <div class="cap" dir="ltr">
+          <p class="en">so the <span class="on">pipeline</span> runs<br>once, not twice</p>
+          <div class="t">12:40 · 14:10</div>
+        </div>
+      </div>
+      <p class="spec" dir="ltr">One line of a clip. The active word is coloured, not boxed.</p>
+    </div>
+    <div style="flex:1 1 260px;min-width:240px">
+      <p style="font-size:14px;color:var(--fg-2);line-height:1.75">
+        כל סגנון כתובית מציג את השורה עצמה. אין ריבוע אפור עם שם של סגנון, כי בחירה בלי תצוגה היא ניחוש.
+      </p>
+      <p style="font-size:14px;color:var(--muted);line-height:1.75;margin-top:14px">
+        מספרים וזמנים יושבים לבד ולא מתהפכים בתוך משפט עברי.
+      </p>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="eyebrow">אותה שורה, שישה טיפולים</div>
+  <div class="strip">
+    <div class="tile t-plain"><small>פשוט</small><span>הרעיון הזה משנה הכל</span></div>
+    <div class="tile t-accent"><small>מילה חיה</small><span>הרעיון הזה משנה הכל</span></div>
+    <div class="tile t-outline"><small>חלול</small><span>הרעיון הזה משנה הכל</span></div>
+    <div class="tile t-shadow"><small>הצל</small><span>הרעיון הזה משנה הכל</span></div>
+    <div class="tile t-light"><small>רקע בהיר</small><span>הרעיון הזה משנה הכל</span></div>
+    <div class="tile t-green"><small>ירוק כהה</small><span>הרעיון הזה משנה הכל</span></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="eyebrow">צבע וטיפוגרפיה</div>
+  <div class="cols">
+    <div>
+      <div class="sw">
+        <span class="chip"><i style="background:#0a0a0b"></i><b>ink</b></span>
+        <span class="chip"><i style="background:#101012"></i><b>surface</b></span>
+        <span class="chip"><i style="background:#c9f24e"></i><b>lime</b></span>
+        <span class="chip"><i style="background:#f4f4f2"></i><b>paper</b></span>
+      </div>
+      <p style="font-size:13px;color:var(--muted);margin-top:16px">צבע אחד marker לנקודה החיה: המילה הפעילה, הפלייהד, הפוקוס. הווידאו נותן את שאר הצבע.</p>
+    </div>
+    <div>
+      <div class="type-sample">קליפים עם כתוביות</div>
+      <div class="type-latin">Frank Ruhl Libre · Inter · IBM Plex Mono</div>
+      <ul class="not">
+        <li>לא גרדיאנט סגול</li>
+        <li>לא זכוכית מטושטשת ולא זוהר</li>
+        <li>לא קלף מעוגל על רקע אפור</li>
+        <li>לא אימוג'י כאייקון</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<div class="wrap"><footer>
+  <span class="stamp">CLIPS</span>
+  <span>תצוגה סטטית של מערכת העיצוב. לא מוצר חי.</span>
+</footer></div>
+
+</body>
+</html>
