@@ -6,172 +6,184 @@
 <title>Clips — כתוביות</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Heebo:wght@300;400;700;900&family=Inter:wght@400;600&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;700;900&family=Heebo:wght@300;400;700;900&family=Assistant:wght@400;700&family=Inter:wght@400;600&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
-:root{
-  --ink:#0a0a0b; --ink-2:#101012; --line:#232327; --line-2:#2e2e33;
-  --fg:#f4f4f2; --fg-2:#d5d5d2; --muted:#8d8d94;
-  --lime:#c9f24e; --lime-dim:#8fae35; --paper:#f4f4f2;
-  --cap-size:19px;
-}
+:root{--ink:#0a0a0b;--ink-2:#101012;--line:#232327;--line-2:#2e2e33;--fg:#f4f4f2;--fg-2:#d5d5d2;--muted:#8d8d94;--lime:#c9f24e;--paper:#f4f4f2}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--ink);color:var(--fg);font-family:"Heebo","Inter",sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5}
 .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
-section{padding:clamp(38px,6vw,68px) 0;border-bottom:1px solid var(--line)}
-.ltr{direction:ltr;text-align:left}
+section{padding:clamp(36px,6vw,64px) 0;border-bottom:1px solid var(--line)}
 .eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
-h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(32px,6.4vw,64px);line-height:1.1;letter-spacing:-.01em}
+h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(30px,6vw,60px);line-height:1.1}
 h1 em{font-style:normal;color:var(--muted);font-weight:400}
-.lead{color:var(--fg-2);font-size:clamp(15px,2.2vw,19px);line-height:1.7;margin-top:18px;max-width:40ch}
-.btn{display:inline-block;background:var(--lime);color:#0a0a0b;border-radius:8px;padding:13px 20px;font:700 15px "Heebo",sans-serif;text-decoration:none}
-.btn.ghost{background:none;color:var(--fg);border:1px solid var(--line-2);font-weight:400}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px;align-items:center}
-.stamp{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--muted);direction:ltr;letter-spacing:.06em}
-
-/* ---- gallery ---- */
-.strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:30px}
+.lead{color:var(--fg-2);font-size:clamp(15px,2.2vw,18px);line-height:1.7;margin-top:16px;max-width:44ch}
+.stamp{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--muted);direction:ltr}
+.strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:28px}
 @media(min-width:700px){.strip{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:1000px){.strip{grid-template-columns:repeat(6,minmax(0,1fr))}}
-.tile{position:relative}
-.frame{
-  aspect-ratio:9/16;border-radius:12px;overflow:hidden;position:relative;
-  background:radial-gradient(130% 90% at 50% 0%,#25252b 0%,#121215 55%,#0b0b0d 100%);
-  border:1px solid var(--line);display:flex;flex-direction:column;justify-content:flex-end;
-  container-type:inline-size;
-}
-.frame::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.018) 0 1px,transparent 1px 4px);pointer-events:none}
-.cap{
-  position:relative;padding:0 8% 17%;text-align:center;
-  font-family:"Frank Ruhl Libre",serif;font-weight:700;
-  font-size:clamp(13px,7.4cqw,20px);line-height:1.28;
-}
-.cap span{color:#fff;opacity:.42;transition:color .12s linear,opacity .12s linear}
-.cap span:nth-child(1){animation:lit 7s infinite 0s}
-.cap span:nth-child(2){animation:lit 7s infinite 1.15s}
-.cap span:nth-child(3){animation:lit 7s infinite 2.3s}
-.cap span:nth-child(4){animation:lit 7s infinite 3.45s}
-.cap span:nth-child(5){animation:lit 7s infinite 4.6s}
-.cap span:nth-child(6){animation:lit 7s infinite 5.75s}
-@keyframes lit{
-  0%{opacity:1;color:var(--lime)}
-  14%{opacity:1;color:var(--lime)}
-  22%{opacity:.66;color:#dfe6c9}
-  100%{opacity:.42;color:#fff}
-}
-.tile b{display:block;margin-top:9px;font-size:11.5px;font-weight:400;color:var(--muted);letter-spacing:.04em}
-
-/* treatments */
-.t-plain span{}
-.t-box span.on-box{background:var(--lime);color:#0a0a0b!important;padding:0 3px;box-decoration-break:clone}
-.t-outline .cap span{-webkit-text-stroke:.7px #fff;color:transparent;opacity:.5}
-.t-outline .cap span:nth-child(n){animation-name:lit-o}
-@keyframes lit-o{0%{-webkit-text-stroke:0;color:var(--lime)}65%{-webkit-text-stroke:.7px #fff;color:transparent}100%{-webkit-text-stroke:.7px #fff;color:transparent}}
-.t-light .frame{background:#f2f2ee}
-.t-light .cap span{color:#14141a;opacity:.45}
-.t-light .cap span:nth-child(n){animation-name:lit-l}
-@keyframes lit-l{0%,14%{color:#0a0a0b;opacity:1}65%{color:#14141a;opacity:.45}100%{color:#14141a;opacity:.45}}
-.t-plate .cap{background:rgba(10,10,11,.72);padding-top:10px;border-radius:6px;margin:0 4% 17%;padding-inline:6px}
-.t-green .frame{background:linear-gradient(160deg,#1c2d10,#0d1507)}
-.t-green .cap span{color:#e8f5c4}
-.t-shadow .cap span{text-shadow:0 2px 0 #000,0 0 14px rgba(0,0,0,.85)}
-
-/* ---- proof ---- */
-.proof{display:grid;grid-template-columns:1fr;gap:14px;margin-top:28px}
-@media(min-width:820px){.proof{grid-template-columns:repeat(3,1fr)}}
-.card{border:1px solid var(--line);border-radius:10px;padding:16px;background:var(--ink-2)}
-.card h3{font-size:12px;font-weight:400;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px}
-.quote{font-family:"Frank Ruhl Libre",serif;font-size:20px;line-height:1.45;font-weight:700}
-.quote i{font-style:normal;color:var(--lime)}
-.quote.lat{font-family:"Inter",sans-serif;font-weight:600;font-size:17px;direction:ltr;text-align:left}
-.numspan{direction:ltr;unicode-bidi:isolate;font-family:"IBM Plex Mono",monospace}
-.card p{font-size:13px;color:var(--muted);margin-top:12px;line-height:1.7}
-
-footer{padding:24px 0 40px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
-@media (prefers-reduced-motion: reduce){
-  .cap span{animation:none!important;opacity:1!important;color:#fff!important}
-  .t-light .cap span{color:#0a0a0b!important}
-}
+.frame{aspect-ratio:9/16;border-radius:12px;overflow:hidden;position:relative;background:radial-gradient(130% 90% at 50% 0%,#25252b,#121215 55%,#0b0b0d);border:1px solid var(--line);display:flex;flex-direction:column;justify-content:flex-end;container-type:inline-size}
+.cap{position:relative;padding:0 8% 17%;text-align:center;font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(12px,7.2cqw,19px);line-height:1.28;color:#fff}
+.cap span{opacity:.42;transition:opacity .1s linear,color .1s linear}
+.tile b{display:block;margin-top:8px;font-size:11px;font-weight:400;color:var(--muted)}
+/* families */
+.f-accent-word .cap span.live{color:var(--lime);opacity:1}
+.f-box .cap span.live{background:var(--lime);color:#0a0a0b;opacity:1}
+.f-outline .cap{-webkit-text-stroke:.7px #fff;color:transparent}
+.f-outline .cap span.live{color:var(--lime);-webkit-text-stroke:0}
+.f-plate .cap{background:rgba(10,10,11,.72);padding-top:8px;border-radius:6px;margin:0 4% 17%;padding-inline:6px}
+.f-shadow .cap{text-shadow:0 2px 0 #000,0 0 14px rgba(0,0,0,.85)}
+.f-backdrop-band .frame:after{content:"";position:absolute;left:0;right:0;bottom:12%;height:26%;background:rgba(10,10,11,.7)}
+.f-stacked .cap{font-size:clamp(11px,6cqw,16px)}
+.f-duotone .cap span{color:#9ad1ff;opacity:.5}
+.f-duotone .cap span.live{color:var(--lime);opacity:1}
+/* palettes */
+.p-inverted .cap span{color:#0a0a0b;opacity:.5}
+.p-inverted .frame{background:#efefe9}
+.p-inverted .cap span.live{color:#0a0a0b;opacity:1;background:var(--lime)}
+.p-warm .cap span.live{color:#ffb26b}
+.p-cool .cap span.live{color:#7fd8ff}
+.p-high-contrast .cap span{text-shadow:0 0 0 #000,0 2px 6px rgba(0,0,0,.9)}
+.p-high-contrast .cap span.live{color:#fff;text-decoration:underline;text-decoration-color:var(--lime);text-underline-offset:.16em;text-decoration-thickness:.09em;opacity:1}
+.p-mono .cap span.live{color:#fff;opacity:1;font-weight:900}
+/* positions */
+.pos-top .frame{justify-content:flex-start}
+.pos-top .cap{padding:13% 8% 0}
+.pos-middle .frame{justify-content:center}
+.pos-middle .cap{padding:0 8%}
+/* controls */
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+select,input{background:var(--ink-2);color:var(--fg);border:1px solid var(--line-2);border-radius:7px;padding:9px 11px;font:400 13px "Heebo",sans-serif}
+input{min-width:170px}
+.count{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--lime);direction:ltr}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;margin-top:22px}
+.wall .cap{font-size:clamp(9px,6.4cqw,13px)}
+.wall .tile b{font-size:9.5px;line-height:1.3;word-break:break-word}
+.more{display:inline-block;margin-top:22px;background:none;border:1px solid var(--line-2);color:var(--fg);border-radius:8px;padding:11px 18px;font:400 14px "Heebo",sans-serif;cursor:pointer}
+footer{padding:22px 0 38px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
 </style>
 </head>
 <body>
-
-<div class="wrap" style="padding-top:24px;display:flex;justify-content:space-between;align-items:center">
+<div class="wrap" style="padding-top:22px;display:flex;justify-content:space-between;align-items:center">
   <span class="stamp" style="color:var(--lime);letter-spacing:.3em">CLIPS</span>
   <span class="stamp">CAPTIONS · 15.12.2026</span>
 </div>
 
 <section><div class="wrap">
   <div class="eyebrow">כתוביות</div>
-  <h1>אותה שורה.<br><em>שישה טיפולים. אפס ניחושים.</em></h1>
-  <p class="lead">כל סגנון מציג את עצמו זז, על השורה עצמה, ולא כריבוע אפור עם שם. מה שאתה רואה כאן הוא מה שהקובץ יכיל.</p>
-  <div class="actions">
-    <a class="btn" href="#gallery">ראה את הגלריה</a>
-    <a class="btn ghost" href="./">כל system העיצוב</a>
-    <span class="stamp">9:16 · <span class="numspan">1080×1920</span></span>
-  </div>
-</div></section>
-
-<section id="gallery"><div class="wrap">
-  <div class="eyebrow">שישה סגנונות · שורה אחת · מילה דולקת בתור</div>
-  <div class="strip">
-    <div class="tile t-plain">
-      <div class="frame"><div class="cap"><span>אבל</span> <span>הרעיון</span> <span>הזה</span> <span>משנה</span> <span>את</span> <span>הכל</span></div></div>
-      <b>פשוט</b>
-    </div>
-    <div class="tile t-box">
-      <div class="frame"><div class="cap"><span>אבל</span> <span>הרעיון</span> <span class="on-box">הזה</span> <span>משנה</span> <span>את</span> <span>הכל</span></div></div>
-      <b>מילה בקופסה</b>
-    </div>
-    <div class="tile t-outline">
-      <div class="frame"><div class="cap"><span>אבל</span> <span>הרעיון</span> <span>הזה</span> <span>משנה</span> <span>את</span> <span>הכל</span></div></div>
-      <b>חלול</b>
-    </div>
-    <div class="tile t-plate">
-      <div class="frame"><div class="cap"><span>אבל</span> <span>הרעיון</span> <span>הזה</span> <span>משנה</span> <span>את</span> <span>הכל</span></div></div>
-      <b>רקע עומד</b>
-    </div>
-    <div class="tile t-shadow">
-      <div class="frame"><div class="cap"><span>אבל</span> <span>הרעיון</span> <span>הזה</span> <span>משנה</span> <span>את</span> <span>הכל</span></div></div>
-      <b>הצל</b>
-    </div>
-    <div class="tile t-light">
-      <div class="frame"><div class="cap"><span>אבל</span> <span>הרעיון</span> <span>הזה</span> <span>משנה</span> <span>את</span> <span>הכל</span></div></div>
-      <b>רקע בהיר</b>
-    </div>
-  </div>
-  <p style="font-size:13px;color:var(--muted);margin-top:16px">שישה טיפולים, אותה שורה, אותו תזמון. ההשוואה היחידה שמאפשרת לבחור באמת.</p>
+  <h1>אותה שורה.<br><em>מאות טיפולים, אפס ניחושים.</em></h1>
+  <p class="lead">כל סגנון מציג את עצמו על השורה עצמה. שש מובחרות קודם, ומתחתן קטלוג שלם עם סינון.</p>
 </div></section>
 
 <section><div class="wrap">
-  <div class="eyebrow">עברית, עברית באותיות אנגלית, ועברית עם אנגלית בפנים</div>
-  <div class="proof">
-    <div class="card">
-      <h3>עברית</h3>
-      <p class="quote">זה לא <i>עוד</i> כלי עריכת וידאו</p>
-      <p>המילה הפעילה היא אותה מילה. אין היפוך, אין רווחים תקועים, אין פסיק שנדד לצד השני.</p>
-    </div>
-    <div class="card">
-      <h3>עברית באותיות לטיניות</h3>
-      <p class="quote lat">ze lo <i>od</i> kli arichat video</p>
-      <p>אותו משפט, אותו תזמון, אותה מילה מודגשת. אף מתחרה לא מציע את זה בעברית.</p>
-    </div>
-    <div class="card">
-      <h3>מעורב</h3>
-      <p class="quote">המילוי עובד דרך <i>API</i> אחד, <span class="numspan">42</span> שניות</p>
-      <p>אנגלית ומספר בתוך משפט עברי, כל אחד מבודד, כך שמספר לא יתהפך ולא ידבק למילה שאחריו.</p>
-    </div>
-  </div>
+  <div class="eyebrow">שש מובחרות</div>
+  <div class="strip" id="featured"></div>
 </div></section>
 
 <section><div class="wrap">
-  <div class="eyebrow">מה זה לא</div>
-  <p style="font-size:15px;color:var(--fg-2);line-height:1.8;max-width:52ch">זה לא קליפ אמיתי ולא וידאו: אלה כתוביות אמיתיות, בטיפוגרפיה אמיתית, על הגיאומטריה של הייצוא. מה שחסר כאן הוא אדם מול המצלמה, וזה הדבר הבא.</p>
+  <div class="eyebrow">הקטלוג</div>
+  <div class="controls">
+    <select id="fam">
+      <option value="all">כל המשפחות</option>
+      <option value="plain">פשוט</option><option value="accent-word">מילה בצבע</option>
+      <option value="box">מילה בקופסה</option><option value="outline">חלול</option>
+      <option value="plate">רקע עומד</option><option value="shadow">הצל</option>
+      <option value="backdrop-band">פס רקע</option><option value="stacked">שורות</option>
+      <option value="duotone">דו גוון</option>
+    </select>
+    <select id="pal">
+      <option value="all">כל הפלטות</option>
+      <option value="brand">מותג</option><option value="mono">מונוכרום</option>
+      <option value="inverted">הפוכה</option><option value="warm">חמה</option>
+      <option value="cool">קרה</option><option value="high-contrast">ניגוד גבוה</option>
+    </select>
+    <input id="q" placeholder="חיפוש סגנון" />
+    <span class="count" id="count">—</span>
+  </div>
+  <div class="wall" id="wall"></div>
+  <button class="more" id="more">הצג עוד</button>
 </div></section>
 
 <div class="wrap"><footer>
   <span class="stamp">CLIPS</span>
-  <span>עמוד תצוגה. המוצר עצמו עוד לא באוויר.</span>
+  <span>עמוד תצוגה. מה שרואים כאן הוא מה שהקובץ יכיל.</span>
 </footer></div>
 
+<script>
+const LINE = ["אבל","הרעיון","הזה","משנה","את","הכל"];
+const FAMILIES = ["plain","accent-word","box","outline","plate","shadow","backdrop-band","stacked","duotone"];
+const PALETTES = ["brand","mono","inverted","warm","cool","high-contrast"];
+const HIGHLIGHTS = ["colour","weight","scale","underline","marker","none"];
+const POSITIONS = ["top","middle","bottom"];
+const RHYTHMS = ["word","two-words","line"];
+const LABEL = { "accent-word":"מילה בצבע", box:"מילה בקופסה", outline:"חלול", plate:"רקע עומד", shadow:"הצל", "backdrop-band":"פס רקע", stacked:"שורות", duotone:"דו גוון", plain:"פשוט" };
+
+const all = [];
+for (const f of FAMILIES) for (const p of PALETTES) for (const h of HIGHLIGHTS) for (const pos of POSITIONS) for (const r of RHYTHMS) {
+  if (f === "plate" ) { /* still legal, gets a surface by default */ }
+  if ((f === "outline" || f === "duotone") && h === "marker") continue;
+  if (p === "inverted" && pos === "top") continue;
+  if (f === "stacked" && r === "line") continue;
+  all.push({ f, p, h, pos, r, id: `${f}.${p}.${h}.${pos}.${r}` });
+}
+
+const FEATURED = ["plain","accent-word","box","outline","plate","shadow"];
+
+function tile(s, i) {
+  const liveIdx = 2;
+  const spans = LINE.map((w, j) => `<span class="${j === liveIdx ? "live" : ""}">${w}</span>`).join(" ");
+  const cls = `tile f-${s.f} p-${s.p} pos-${s.pos}`;
+  return `<div class="${cls}" data-i="${i}"><div class="frame"><div class="cap" dir="rtl">${spans}</div></div><b>${LABEL[s.f]} · ${s.p} · ${s.pos}</b></div>`;
+}
+
+const featuredEl = document.getElementById("featured");
+featuredEl.innerHTML = FEATURED.map((f, i) => tile({ f, p: "brand", h: "colour", pos: "bottom", r: "word" }, `feat-${i}`)).join("");
+
+const wall = document.getElementById("wall");
+const countEl = document.getElementById("count");
+let shown = 0;
+const STEP = 60;
+function filtered() {
+  const f = document.getElementById("fam").value;
+  const p = document.getElementById("pal").value;
+  const q = document.getElementById("q").value.trim();
+  return all.filter((s) =>
+    (f === "all" || s.f === f) &&
+    (p === "all" || s.p === p) &&
+    (!q || LABEL[s.f].includes(q) || s.p.includes(q) || s.pos.includes(q))
+  );
+}
+function render(reset) {
+  const list = filtered();
+  if (reset) { wall.innerHTML = ""; shown = 0; }
+  countEl.textContent = `${list.length} styles`;
+  const slice = list.slice(shown, shown + STEP);
+  wall.insertAdjacentHTML("beforeend", slice.map((s) => tile(s, s.id)).join(""));
+  shown += slice.length;
+  document.getElementById("more").style.display = shown >= list.length ? "none" : "inline-block";
+}
+["fam","pal"].forEach((id) => document.getElementById(id).addEventListener("change", () => render(true)));
+let t; document.getElementById("q").addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => render(true), 180); });
+ document.getElementById("more").addEventListener("click", () => render(false));
+render(true);
+
+/* animate the active word only on hover, so hundreds of tiles cost nothing */
+wall.addEventListener("mouseover", (e) => {
+  const tile = e.target.closest(".tile"); if (!tile) return;
+  const spans = tile.querySelectorAll(".cap span");
+  let i = 0;
+  clearInterval(tile._timer);
+  tile._timer = setInterval(() => {
+    spans.forEach((s) => s.classList.remove("live"));
+    if (spans[i % spans.length]) spans[i % spans.length].classList.add("live");
+    i++;
+  }, 420);
+});
+wall.addEventListener("mouseout", (e) => {
+  const tile = e.target.closest(".tile"); if (!tile) return;
+  clearInterval(tile._timer);
+  const spans = tile.querySelectorAll(".cap span");
+  spans.forEach((s, j) => s.classList.toggle("live", j === 2));
+});
+</script>
 </body>
 </html>
