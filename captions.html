@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clips — כתוביות</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Heebo:wght@300;400;700;900&family=Inter:wght@400;600&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0a0a0b; --ink-2:#101012; --line:#232327; --line-2:#2e2e33;
+  --fg:#f4f4f2; --fg-2:#d5d5d2; --muted:#8d8d94;
+  --lime:#c9f24e; --lime-dim:#8fae35; --paper:#f4f4f2;
+  --cap-size:19px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ink);color:var(--fg);font-family:"Heebo","Inter",sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+section{padding:clamp(38px,6vw,68px) 0;border-bottom:1px solid var(--line)}
+.ltr{direction:ltr;text-align:left}
+.eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(32px,6.4vw,64px);line-height:1.1;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--muted);font-weight:400}
+.lead{color:var(--fg-2);font-size:clamp(15px,2.2vw,19px);line-height:1.7;margin-top:18px;max-width:40ch}
+.btn{display:inline-block;background:var(--lime);color:#0a0a0b;border-radius:8px;padding:13px 20px;font:700 15px "Heebo",sans-serif;text-decoration:none}
+.btn.ghost{background:none;color:var(--fg);border:1px solid var(--line-2);font-weight:400}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px;align-items:center}
+.stamp{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--muted);direction:ltr;letter-spacing:.06em}
+
+/* ---- gallery ---- */
+.strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:30px}
+@media(min-width:700px){.strip{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1000px){.strip{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.tile{position:relative}
+.frame{
+  aspect-ratio:9/16;border-radius:12px;overflow:hidden;position:relative;
+  background:radial-gradient(130% 90% at 50% 0%,#25252b 0%,#121215 55%,#0b0b0d 100%);
+  border:1px solid var(--line);display:flex;flex-direction:column;justify-content:flex-end;
+  container-type:inline-size;
+}
+.frame::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.018) 0 1px,transparent 1px 4px);pointer-events:none}
+.cap{
+  position:relative;padding:0 8% 17%;text-align:center;
+  font-family:"Frank Ruhl Libre",serif;font-weight:700;
+  font-size:clamp(13px,7.4cqw,20px);line-height:1.28;
+}
+.cap span{color:#fff;opacity:.42;transition:color .12s linear,opacity .12s linear}
+.cap span:nth-child(1){animation:lit 7s infinite 0s}
+.cap span:nth-child(2){animation:lit 7s infinite 1.15s}
+.cap span:nth-child(3){animation:lit 7s infinite 2.3s}
+.cap span:nth-child(4){animation:lit 7s infinite 3.45s}
+.cap span:nth-child(5){animation:lit 7s infinite 4.6s}
+.cap span:nth-child(6){animation:lit 7s infinite 5.75s}
+@keyframes lit{
+  0%{opacity:1;color:var(--lime)}
+  14%{opacity:1;color:var(--lime)}
+  22%{opacity:.66;color:#dfe6c9}
+  100%{opacity:.42;color:#fff}
+}
+.tile b{display:block;margin-top:9px;font-size:11.5px;font-weight:400;color:var(--muted);letter-spacing:.04em}
+
+/* treatments */
+.t-plain span{}
+.t-box span.on-box{background:var(--lime);color:#0a0a0b!important;padding:0 3px;box-decoration-break:clone}
+.t-outline .cap span{-webkit-text-stroke:.7px #fff;color:transparent;opacity:.5}
+.t-outline .cap span:nth-child(n){animation-name:lit-o}
+@keyframes lit-o{0%{-webkit-text-stroke:0;color:var(--lime)}65%{-webkit-text-stroke:.7px #fff;color:transparent}100%{-webkit-text-stroke:.7px #fff;color:transparent}}
+.t-light .frame{background:#f2f2ee}
+.t-light .cap span{color:#14141a;opacity:.45}
+.t-light .cap span:nth-child(n){animation-name:lit-l}
+@keyframes lit-l{0%,14%{color:#0a0a0b;opacity:1}65%{color:#14141a;opacity:.45}100%{color:#14141a;opacity:.45}}
+.t-plate .cap{background:rgba(10,10,11,.72);padding-top:10px;border-radius:6px;margin:0 4% 17%;padding-inline:6px}
+.t-green .frame{background:linear-gradient(160deg,#1c2d10,#0d1507)}
+.t-green .cap span{color:#e8f5c4}
+.t-shadow .cap span{text-shadow:0 2px 0 #000,0 0 14px rgba(0,0,0,.85)}
+
+/* ---- proof ---- */
+.proof{display:grid;grid-template-columns:1fr;gap:14px;margin-top:28px}
+@media(min-width:820px){.proof{grid-template-columns:repeat(3,1fr)}}
+.card{border:1px solid var(--line);border-radius:10px;padding:16px;background:var(--ink-2)}
+.card h3{font-size:12px;font-weight:400;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px}
+.quote{font-family:"Frank Ruhl Libre",serif;font-size:20px;line-height:1.45;font-weight:700}
+.quote i{font-style:normal;color:var(--lime)}
+.quote.lat{font-family:"Inter",sans-serif;font-weight:600;font-size:17px;direction:ltr;text-align:left}
+.numspan{direction:ltr;unicode-bidi:isolate;font-family:"IBM Plex Mono",monospace}
+.card p{font-size:13px;color:var(--muted);margin-top:12px;line-height:1.7}
+
+footer{padding:24px 0 40px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+@media (prefers-reduced-motion: reduce){
+  .cap span{animation:none!important;opacity:1!important;color:#fff!important}
+  .t-light .cap span{color:#0a0a0b!important}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap" style="padding-top:24px;display:flex;justify-content:space-between;align-items:center">
+  <span class="stamp" style="color:var(--lime);letter-spacing:.3em">CLIPS</span>
+  <span class="stamp">CAPTIONS · 15.12.2026</span>
+</div>
+
+<section><div class="wrap">
+  <div class="eyebrow">כתוביות</div>
+  <h1>אותה שורה.<br><em>שישה טיפולים. אפס ניחושים.</em></h1>
+  <p class="lead">כל סגנון מציג את עצמו זז, על השורה עצמה, ולא כריבוע אפור עם שם. מה שאתה רואה כאן הוא מה שהקובץ יכיל.</p>
+  <div class="actions">
+    <a class="btn" href="#gallery">ראה את הגלריה</a>
+    <a class="btn ghost" href="./">כל system העיצוב</a>
+    <span class="stamp">9:16 · <span class="numspan">1080×1920</span></span>
+  </div>
+</div></section>
+
+<section id="gallery"><div class="wrap">
+  <div class="eyebrow">שישה סגנונות · שורה אחת · מילה דולקת בתור</div>
+  <div class="strip">
+    <div class="tile t-plain">
+      <div class="frame"><div class="cap"><span>אבל</span> <span>הרעיון</span> <span>הזה</span> <span>משנה</span> <span>את</span> <span>הכל</span></div></div>
+      <b>פשוט</b>
+    </div>
+    <div class="tile t-box">
+      <div class="frame"><div class="cap"><span>אבל</span> <span>הרעיון</span> <span class="on-box">הזה</span> <span>משנה</span> <span>את</span> <span>הכל</span></div></div>
+      <b>מילה בקופסה</b>
+    </div>
+    <div class="tile t-outline">
+      <div class="frame"><div class="cap"><span>אבל</span> <span>הרעיון</span> <span>הזה</span> <span>משנה</span> <span>את</span> <span>הכל</span></div></div>
+      <b>חלול</b>
+    </div>
+    <div class="tile t-plate">
+      <div class="frame"><div class="cap"><span>אבל</span> <span>הרעיון</span> <span>הזה</span> <span>משנה</span> <span>את</span> <span>הכל</span></div></div>
+      <b>רקע עומד</b>
+    </div>
+    <div class="tile t-shadow">
+      <div class="frame"><div class="cap"><span>אבל</span> <span>הרעיון</span> <span>הזה</span> <span>משנה</span> <span>את</span> <span>הכל</span></div></div>
+      <b>הצל</b>
+    </div>
+    <div class="tile t-light">
+      <div class="frame"><div class="cap"><span>אבל</span> <span>הרעיון</span> <span>הזה</span> <span>משנה</span> <span>את</span> <span>הכל</span></div></div>
+      <b>רקע בהיר</b>
+    </div>
+  </div>
+  <p style="font-size:13px;color:var(--muted);margin-top:16px">שישה טיפולים, אותה שורה, אותו תזמון. ההשוואה היחידה שמאפשרת לבחור באמת.</p>
+</div></section>
+
+<section><div class="wrap">
+  <div class="eyebrow">עברית, עברית באותיות אנגלית, ועברית עם אנגלית בפנים</div>
+  <div class="proof">
+    <div class="card">
+      <h3>עברית</h3>
+      <p class="quote">זה לא <i>עוד</i> כלי עריכת וידאו</p>
+      <p>המילה הפעילה היא אותה מילה. אין היפוך, אין רווחים תקועים, אין פסיק שנדד לצד השני.</p>
+    </div>
+    <div class="card">
+      <h3>עברית באותיות לטיניות</h3>
+      <p class="quote lat">ze lo <i>od</i> kli arichat video</p>
+      <p>אותו משפט, אותו תזמון, אותה מילה מודגשת. אף מתחרה לא מציע את זה בעברית.</p>
+    </div>
+    <div class="card">
+      <h3>מעורב</h3>
+      <p class="quote">המילוי עובד דרך <i>API</i> אחד, <span class="numspan">42</span> שניות</p>
+      <p>אנגלית ומספר בתוך משפט עברי, כל אחד מבודד, כך שמספר לא יתהפך ולא ידבק למילה שאחריו.</p>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="eyebrow">מה זה לא</div>
+  <p style="font-size:15px;color:var(--fg-2);line-height:1.8;max-width:52ch">זה לא קליפ אמיתי ולא וידאו: אלה כתוביות אמיתיות, בטיפוגרפיה אמיתית, על הגיאומטריה של הייצוא. מה שחסר כאן הוא אדם מול המצלמה, וזה הדבר הבא.</p>
+</div></section>
+
+<div class="wrap"><footer>
+  <span class="stamp">CLIPS</span>
+  <span>עמוד תצוגה. המוצר עצמו עוד לא באוויר.</span>
+</footer></div>
+
+</body>
+</html>
