@@ -1,66 +1,106 @@
-<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Clips — עיצוב חדש</title><link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&display=swap" rel="stylesheet"><style>
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clips — עיצוב חדש</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
 :root{--bg:#0b0b0b;--panel:#141414;--line:#262626;--text:#f5f5f5;--dim:#9a9a9a;--lime:#c6f24e;--on:#0b0b0b}
-*{box-sizing:border-box;margin:0;padding:0}body{background:#1a1a1a;font-family:Heebo,sans-serif;color:var(--text);display:flex;justify-content:center}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#1a1a1a;font-family:Heebo,sans-serif;color:var(--text);display:flex;justify-content:center}
 .app{width:100%;max-width:420px;height:100dvh;background:var(--bg);display:flex;flex-direction:column;overflow:hidden}
 @media(min-width:700px){body{align-items:center}.app{height:min(880px,100dvh);margin:auto;border-radius:28px;border:1px solid var(--line)}}
 header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
 .brand{font-weight:900;font-size:20px}.brand i{color:var(--lime);font-style:normal}
-button{font:inherit;cursor:pointer}nav{display:flex;gap:6px;padding:8px 10px;border-top:1px solid var(--line);background:var(--panel)}
-nav button{flex:1;background:none;border:0;color:var(--dim);font-size:12px;padding:10px 2px;border-radius:12px}
+button{font:inherit;cursor:pointer;background:none;border:0;color:inherit}
+nav{display:flex;gap:6px;padding:8px 10px;border-top:1px solid var(--line);background:var(--panel)}
+nav button{flex:1;color:var(--dim);font-size:12px;padding:10px 2px;border-radius:12px}
 nav button.on{background:var(--lime);color:var(--on);font-weight:700}
-main{flex:1;min-height:0;position:relative}.sc{position:absolute;inset:0;display:none;flex-direction:column;overflow:auto}.sc.on{display:flex}
+main{flex:1;min-height:0;position:relative}
+.sc{position:absolute;inset:0;display:none;flex-direction:column;overflow:auto}.sc.on{display:flex}
 .ed{display:flex;flex-direction:column;height:100%}
 .stage{flex:none;display:flex;justify-content:center;padding:10px 16px;background:radial-gradient(120% 80% at 50% 0%,#1d1d1d,#0b0b0b 70%)}
 .frame{position:relative;width:min(44dvh,220px);aspect-ratio:9/16;background:#000;border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .cap{position:absolute;left:0;right:0;bottom:26%;text-align:center;font-weight:900;font-size:clamp(15px,4.4dvh,25px);padding:0 10px}.cap b{color:var(--lime)}
-.ctl{display:flex;gap:8px;padding:0 16px 10px;flex:none}.ctl button{flex:1;background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:10px 4px;font-size:13px}.ctl .play{background:var(--lime);color:var(--on);font-weight:700;border:0}
+.ctl{display:flex;gap:8px;padding:0 16px 10px;flex:none}.ctl button{flex:1;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 4px;font-size:13px}.ctl .play{background:var(--lime);color:var(--on);font-weight:700;border:0}
 .sheet{flex:1;min-height:0;background:var(--panel);border-top:1px solid var(--line);border-radius:20px 20px 0 0;display:flex;flex-direction:column}
-.tabs{display:flex;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line)}.tabs button{flex:1;background:none;border:0;color:var(--dim);padding:9px 0;border-radius:10px}.tabs button.on{background:#222;color:var(--text);font-weight:700}
+.tabs{display:flex;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.tabs button{flex:1;color:var(--dim);padding:9px 0;border-radius:10px}
+.tabs button.on{background:#222;color:var(--text);font-weight:700}
 .pane{display:none;flex-direction:column;gap:10px;padding:12px 14px 16px;overflow:auto}.pane.on{display:flex}
 .line{background:#1b1b1b;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:15px}.line.active{border-color:var(--lime)}
 .muted{color:var(--dim);font-size:12px}.row{display:flex;gap:8px;flex-wrap:wrap}
-.chip{background:#1b1b1b;border:1px solid var(--line);border-radius:999px;padding:9px 14px;color:var(--text);font-size:13px}.chip.on{border-color:var(--lime);background:rgba(198,242,78,.12);color:var(--lime);font-weight:700}
-.chip small{display:block;color:var(--dim);font-size:10px}.sect{font-size:12px;color:var(--dim)}
-.seg{display:flex;background:#1b1b1b;border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px}.seg button{flex:1;background:none;border:0;color:var(--dim);padding:8px 0;border-radius:9px}.seg button.on{background:var(--lime);color:var(--on);font-weight:700}
-.btn{background:var(--lime);color:var(--on);border:0;border-radius:14px;padding:15px;font-weight:700;font-size:16px;width:100%}.btn.ghost{background:var(--panel);color:var(--text);border:1px solid var(--line);font-weight:500}.btn[disabled]{background:#1e1e1e;color:#6d6d6d}
-.reason{font-size:12px;color:var(--dim);text-align:center}pre{direction:ltr;text-align:left;background:#111;border:1px solid var(--line);border-radius:12px;padding:10px;font-size:11px;white-space:pre-wrap;max-height:140px;overflow:auto}
-.pad{padding:18px 16px;display:flex;flex-direction:column;gap:14px}h1{font-size:33px;line-height:1.1;font-weight:900}h2{font-size:20px}p.lead{color:var(--dim);font-size:15px;line-height:1.5}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}.drop{border:1.5px dashed #3a3a3a;border-radius:16px;padding:28px 16px;text-align:center;color:var(--dim)}
-.prow{display:flex;justify-content:space-between}.tag{display:inline-block;background:rgba(198,242,78,.12);color:var(--lime);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700}.price{font-size:30px;font-weight:900}
-</style></head><body><div class="app">
+.chip{background:#1b1b1b;border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-size:13px}
+.chip.on{border-color:var(--lime);background:rgba(198,242,78,.12);color:var(--lime);font-weight:700}
+.chip small{display:block;color:var(--dim);font-size:10px}
+.sect{font-size:12px;color:var(--dim)}
+.seg{display:flex;background:#1b1b1b;border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px}
+.seg button{flex:1;color:var(--dim);padding:8px 0;border-radius:9px}
+.seg button.on{background:var(--lime);color:var(--on);font-weight:700}
+.btn{background:var(--lime);color:var(--on);border-radius:14px;padding:15px;font-weight:700;font-size:16px;width:100%}
+.btn.ghost{background:var(--panel);color:var(--text);border:1px solid var(--line);font-weight:500}
+.btn[disabled]{background:#1e1e1e;color:#6d6d6d}
+.reason{font-size:12px;color:var(--dim);text-align:center}
+pre{direction:ltr;text-align:left;background:#111;border:1px solid var(--line);border-radius:12px;padding:10px;font-size:11px;white-space:pre-wrap;max-height:140px;overflow:auto}
+.pad{padding:18px 16px;display:flex;flex-direction:column;gap:14px}
+h1{font-size:33px;line-height:1.1;font-weight:900}h2{font-size:20px}
+p.lead{color:var(--dim);font-size:15px;line-height:1.5}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+.drop{border:1.5px dashed #3a3a3a;border-radius:16px;padding:28px 16px;text-align:center;color:var(--dim)}
+.prow{display:flex;justify-content:space-between}
+.tag{display:inline-block;background:rgba(198,242,78,.12);color:var(--lime);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700}
+.price{font-size:30px;font-weight:900}
+</style>
+</head>
+<body>
+<div class="app">
 <header><div class="brand">Clips<i>.</i></div><button class="chip" id="lang">English</button></header>
 <main>
-<section class="sc" id="s-home"><div class="pad"><h1 id="h1">שיעור שלם נכנס.<br>קליפים עם כתוביות יוצאים.</h1><p class="lead" id="lead">מעלים סרטון ארוך, מקבלים קליפים אנכיים עם כתוביות בעברית שאפשר לפרסם כמו שהן.</p><div class="card"><span class="muted" id="free">המסלול החינמי: 60 דקות מקור בחודש</span></div><button class="btn" onclick="go('upload')" id="cta">התחילו, זה בחינם</button><p class="reason" id="cta2">רואים מחיר לפני שלוחצים.</p></div></section>
-<section class="sc" id="s-upload"><div class="pad"><h2 id="u1">מעלים סרטון</h2><div class="drop" id="u2">גוררים לכאן קובץ וידאו<br><span class="muted">MP4, MOV עד 3 שעות</span></div><div class="card"><div class="prow"><span id="u3">אורך</span><b>12:40</b></div><div class="prow"><span id="u4">עלות</span><b id="u5">13 קרדיטים</b></div></div><button class="btn" disabled id="u6">בונים קליפים</button><p class="reason" id="u7">צריך קודם לבחור קובץ</p></div></section>
-<section class="sc" id="s-projects"><div class="pad"><h2 id="p1">הפרויקטים שלי</h2><div class="card"><div class="prow"><b id="p2">שיעור פרשת ויסקונסין</b><span class="tag" id="p3">מוכן · 8 קליפים</span></div></div><div class="card"><div class="prow"><b id="p4">ראיון על חינוך</b><span class="tag" id="p5">כתוביות 40%</span></div></div><button class="btn ghost" onclick="go('upload')" id="p6">העלאה חדשה</button></div></section>
-<section class="sc on" id="s-editor"><div class="ed"><div class="stage"><div class="frame"><div class="cap" id="cap"></div></div></div>
+<section class="sc" id="s-home"><div class="pad"><h1 id="h1">שיעור שלם נכנס.<br>קליפים עם כתוביות יוצאים.</h1><p class="lead" id="lead">מעלים סרטון ארוך, מקבלים קליפים צינוניים עם כתוביות בעברית שאפשר לפרסם כמו שהן.</p><div class="card"><span class="muted" id="free">המסלול החינמי: 60 דקות מקור בחודש</span></div><button class="btn" data-go="upload">התחילו, זה בחינם</button><p class="reason">רואים מחיר לפני שלוחצים.</p></div></section>
+<section class="sc" id="s-upload"><div class="pad"><h2>מעלים סרטון</h2><div class="drop">גוררים לכאן קובץ וידאו<br><span class="muted">MP4, MOV עד 3 שעות</span></div><div class="card"><div class="prow"><span>אורך</span><b>12:40</b></div><div class="prow"><span>עלות</span><b>13 קרדיטים</b></div></div><button class="btn" disabled>בונים קליפים</button><p class="reason">צריך קודם לבחור קובץ</p></div></section>
+<section class="sc" id="s-projects"><div class="pad"><h2>הפרויקטים שלי</h2><div class="card"><div class="prow"><b>שיעור פרשת ויסקונסין</b><span class="tag">מוכן · 8 קליפים</span></div></div><div class="card"><div class="prow"><b>ראיון על חינוך</b><span class="tag">כתוביות 40%</span></div></div><button class="btn ghost" data-go="upload">העלאה חדשה</button></div></section>
+<section class="sc on" id="s-editor"><div class="ed">
+<div class="stage"><div class="frame"><div class="cap" id="cap"></div></div></div>
 <div class="ctl"><button onclick="w(-1)">‹ מילה</button><button class="play" onclick="play()" id="bp">▶ הפעל</button><button onclick="w(1)">מילה ›</button></div>
-<div class="sheet"><div class="tabs"><button class="on" data-p="text">תמלול</button><button data-p="style">סגנון</button><button data-p="export">יצוא</button></div>
+<div class="sheet">
+<div class="tabs" id="tabs"><button class="on" data-p="text">תמלול</button><button data-p="style">סגנון</button><button data-p="export">יצוא</button></div>
 <div class="pane on" id="p-text"><div class="line active" onclick="act(this)">עברית עם 42% ו-AI</div><div class="line" onclick="act(this)">לא נשברת אפילו בקצב</div><div class="line" onclick="act(this)">מהיר במסגרת 1080×1920</div><div class="row"><button class="chip">פצל לפני מילה</button><button class="chip">מזג עם הבאה</button></div></div>
 <div class="pane" id="p-style"><div class="sect">שש כתוביות</div><div class="row" id="styles"></div><div class="sect">פלטה</div><div class="seg" id="pal"></div><div class="sect">הדגשה</div><div class="seg" id="hl"></div><div class="sect">מיקום</div><div class="seg" id="pos"></div></div>
 <div class="pane" id="p-export"><div class="sect">יחס</div><div class="seg" id="ratio"></div><div class="sect">אזור בטוח</div><div class="row" id="safe"></div><button class="btn" disabled>יצוא וידאו</button><p class="reason">הייצוא דורש את מנוע הרינדור, שעוד לא מחובר</p><button class="btn ghost" onclick="ass()">בנה ASS</button><pre id="ass" hidden></pre></div>
 </div></div></section>
-<section class="sc" id="s-pricing"><div class="pad"><h2 id="pr1">מחירון</h2><div class="seg"><button class="on" id="pr2">חינם</button><button id="pr3">Creator</button></div><div class="card" id="plan"></div></div></section>
+<section class="sc" id="s-pricing"><div class="pad"><h2>מחירון</h2><div class="seg"><button class="on" id="pfree">חינם</button><button id="pcreator">Creator</button></div><div class="card" id="plan"></div></div></section>
 </main>
-<nav><button data-s="home" id="n1">בית</button><button data-s="upload" id="n2">העלאה</button><button data-s="projects" id="n3">פרויקטים</button><button class="on" data-s="editor" id="n4">עורך</button><button data-s="pricing" id="n5">מחירון</button></nav></div>
+<nav id="nav"><button data-s="home">בית</button><button data-s="upload">העלאה</button><button data-s="projects">פרויקטים</button><button class="on" data-s="editor">עורך</button><button data-s="pricing">מחירון</button></nav>
+</div>
 <script>
-const words=['עברית','עם','42%','ו-AI'];let wi=0,on=false,t=null;
-function cap(){capEl.innerHTML=words.map((x,i)=>i===wi?'<b>'+x+'</b>':x).join(' ')}const capEl=document.getElementById('cap');
-function w(d){wi=(wi+d+words.length)%words.length;cap()}
-function play(){on=!on;bp.textContent=on?'⏸ עצור':'▶ הפעל';if(on)t=setInterval(()=>w(1),650);else clearInterval(t)}
-function act(el){document.querySelectorAll('#p-text .line').forEach(l=>l.classList.remove('active'));el.classList.add('active')}
-function seg(id,a){document.getElementById(id).innerHTML=a.map((x,i)=><button class="'+(i?'':'on')+'" onclick="pick(this)">'+x+'</button>').join('')}
-function pick(el){[...el.parentNode.children].forEach(c=>c.classList.remove('on'));el.classList.add('on')}
-seg('pal',['ליים על שחור','חם','ניגודיות גבוהה']);seg('hl',['צבע','משקל','הגדלה','פס מאחורי המילה']);seg('pos',['למעלה','אמצע','למטה']);seg('ratio',['9:16','1:1','4:5','16:9']);
-document.getElementById('styles').innerHTML=[['מילה מודגשת','חינם'],['כתובית ענק במרכז','חינם'],['פס מאחורי המילה הפעילה','Creator'],['מסגרת תוחמת','חינם'],['טיפוגרפיה שקטה','Creator'],['פוטיג׳ עליון','Creator']].map((s,i)=>'<button class="chip'+(i?'':' on')+'" onclick="pick(this)">'+s[0]+'<small>'+s[1]+'</small></button>').join('');
-document.getElementById('safe').innerHTML=['טיקטוק','רילס','שורטס','לינקדאין','X'].map((s,i)=>'<button class="chip'+(i?'':' on')+'" onclick="pick(this)">'+s+'</button>').join('');
-const plans={free:['0 ₪ לחודש','60 קרדיטים · 60 דקות מקור · 720p · סימן מים'],creator:['9 ₪ לחודש','150 קרדיטים · 180 דקות מקור · 1080p · בלי סימן מים']};
-function plan(k){document.getElementById('plan').innerHTML='<div class="price">'+plans[k][0]+'</div><div class="muted">'+plans[k][1]+'</div><button class="btn" disabled style="margin-top:8px">לשדרוג</button><p class="reason">התשלום עוד לא מחובר</p>'}
-plan('free');pr2.onclick=()=>{pr2.classList.add('on');pr3.classList.remove('on');plan('free')};pr3.onclick=()=>{pr3.classList.add('on');pr2.classList.remove('on');plan('creator')};
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+b.dataset.p))});
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.s));
-function go(s){document.querySelectorAll('.sc').forEach(x=>x.classList.toggle('on',x.id==='s-'+s));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.s===s))}
-function ass(){const a=document.getElementById('ass');a.hidden=!a.hidden;a.textContent='[Script Info]\nPlayResX: 1080\nPlayResY: 1920\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, BorderStyle, Encoding\nStyle: Base,Heebo,96,1,-1\n\n[Events]\nDialogue: 0,0:00:00.00,0:00:00.85,Base,,0,0,0,,{\\an2}עברית {\\c&H4EF2C6&}עם{\\c} 42% ו-AI'}
-let lang='he';document.getElementById('lang').onclick=()=>{lang=lang==='he'?'en':'he';const en=lang==='en';document.documentElement.dir=en?'ltr':'rtl';document.getElementById('lang').textContent=en?'עברית':'English';
-const d={h1:[en?'A full class goes in.<br>Captioned clips come out.':'שיעור שלם נכנס.<br>קליפים עם כתוביות יוצאים.',1],lead:[en?'Upload a long video, get vertical clips with Hebrew captions ready to post.':'מעלים סרטון ארוך, מקבלים קליפים אנכיים עם כתוביות בעברית שאפשר לפרסם כמו שהן.',0],free:[en?'Free plan: 60 source minutes a month':'המסלול החינמי: 60 דקות מקור בחודש',0]};for(const k in d){const el=document.getElementById(k);d[k][2]?el.innerHTML=d[k][0]:el.textContent=d[k][0]}};
+var words=['עברית','עם','42%','ו-AI'];var wi=0;var on=false;var timer=null;
+function cap(){var h='';for(var i=0;i<words.length;i++){h+= i===wi ? '<b>'+words[i]+'</b>' : words[i];h+= i<words.length-1 ? ' ' : '';}document.getElementById('cap').innerHTML=h;}
+function w(d){wi=(wi+d+words.length)%words.length;cap();}
+function play(){on=!on;document.getElementById('bp').textContent=on?'⏸ עצור':'▶ הפעל';if(on){timer=setInterval(function(){w(1)},650);}else{clearInterval(timer);}}
+function act(el){var ls=document.querySelectorAll('#p-text .line');for(var i=0;i<ls.length;i++){ls[i].classList.remove('active');}el.classList.add('active');}
+function pick(el){var kids=el.parentNode.children;for(var i=0;i<kids.length;i++){kids[i].classList.remove('on');}el.classList.add('on');}
+function fillSeg(id,arr){var el=document.getElementById(id);for(var i=0;i<arr.length;i++){var b=document.createElement('button');if(i===0)b.className='on';b.textContent=arr[i];b.onclick=function(){pick(this)};el.appendChild(b);}}
+function fillChips(id,arr){var el=document.getElementById(id);for(var i=0;i<arr.length;i++){var b=document.createElement('button');if(i===0)b.className='chip on';else b.className='chip';b.innerHTML=arr[i][0]+'<small>'+arr[i][1]+'</small>';b.onclick=function(){pick(this)};el.appendChild(b);}}
+fillChips('styles',[['מילה מודגשת','חינם'],['כתובית ענק במרכז','חינם'],['פס מאחורי המילה הפעילה','Creator'],['מסגרת תוחמת','חינם'],['טיפוגרפיה שקטה','Creator'],['פוטיג׳ עליון','Creator']]);
+fillSeg('pal',['ליים על שחור','חם','ניגודיות גבוהה']);
+fillSeg('hl',['צבע','משקל','הגדלה','פס מאחורי המילה']);
+fillSeg('pos',['למעלה','אמצע','למטה']);
+fillSeg('ratio',['9:16','1:1','4:5','16:9']);
+var sf=['טיקטוק','רילס','שורטס','לינקדאין','X'];var sfe=document.getElementById('safe');for(var i=0;i<sf.length;i++){var b=document.createElement('button');b.className=i===0?'chip on':'chip';b.textContent=sf[i];b.onclick=function(){pick(this)};sfe.appendChild(b);}
+var plans={free:['0 ₪ לחודש','60 קרדיטים · 60 דקות מקור · 720p · סימן מים'],creator:['9 ₪ לחודש','150 קרדיטים · 180 דקות מקור · 1080p · בלי סימן מים']};
+function plan(k){document.getElementById('plan').innerHTML='<div class="price">'+plans[k][0]+'</div><div class="muted">'+plans[k][1]+'</div><p class="reason" style="margin-top:10px">התשלום עוד לא מחובר</p>';}
+plan('free');
+document.getElementById('pfree').onclick=function(){this.classList.add('on');document.getElementById('pcreator').classList.remove('on');plan('free');};
+document.getElementById('pcreator').onclick=function(){this.classList.add('on');document.getElementById('pfree').classList.remove('on');plan('creator');};
+var tb=document.querySelectorAll('#tabs button');for(var i=0;i<tb.length;i++){tb[i].onclick=function(){for(var j=0;j<tb.length;j++){tb[j].classList.remove('on');}this.classList.add('on');var panes=document.querySelectorAll('.pane');for(var k=0;k<panes.length;k++){panes[k].classList.toggle('on',panes[k].id==='p-'+this.dataset.p);}};}
+var nb=document.querySelectorAll('#nav button');for(var i=0;i<nb.length;i++){nb[i].onclick=function(){go(this.dataset.s);};}
+function go(s){var scs=document.querySelectorAll('.sc');for(var i=0;i<scs.length;i++){scs[i].classList.toggle('on',scs[i].id==='s-'+s);}var ns=document.querySelectorAll('#nav button');for(var j=0;j<ns.length;j++){ns[j].classList.toggle('on',ns[j].dataset.s===s);}}
+var gos=document.querySelectorAll('[data-go]');for(var i=0;i<gos.length;i++){gos[i].onclick=function(){go(this.dataset.go)};}
+function ass(){var a=document.getElementById('ass');a.hidden=!a.hidden;a.textContent='[Script Info]\nPlayResX: 1080\nPlayResY: 1920\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, BorderStyle, Encoding\nStyle: Base,Heebo,96,1,-1\n\n[Events]\nDialogue: 0,0:00:00.00,0:00:00.85,Base,,0,0,0,,{\\an2}עברית {\\c&H4EF2C6&}עם{\\c} 42% ו-AI';}
+var lang='he';
+document.getElementById('lang').onclick=function(){lang=lang==='he'?'en':'he';var en=lang==='en';document.documentElement.dir=en?'ltr':'rtl';this.textContent=en?'עברית':'English';document.getElementById('h1').innerHTML=en?'A full class goes in.<br>Captioned clips come out.':'שיעור שלם נכנס.<br>קליפים עם כתוביות יוצאים.';document.getElementById('lead').textContent=en?'Upload a long video, get vertical clips with Hebrew captions ready to post.':'מעלים סרטון ארוך, מקבלים קליפים אנכיים עם כתוביות בעברית שאפשר לפרסם כמו שהן.';document.getElementById('free').textContent=en?'Free plan: 60 source minutes a month':'המסלול החינמי: 60 דקות מקור בחודש';};
 cap();
-</script></body></html>
+</script>
+</body>
+</html>
