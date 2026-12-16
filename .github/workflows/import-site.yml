@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: import/site
+          ref: main
       - name: fetch bundle
         run: |
           curl -fsSL -o /tmp/site.zip https://github.com/kobbi402/clips-preview/releases/download/site-2026-12-16/clips-static.zip
