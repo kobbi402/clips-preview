@@ -1,0 +1,52 @@
+name: import-site
+
+on:
+  push:
+    branches: [import/site]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: import/site
+      - name: fetch bundle
+        run: |
+          curl -fsSL -o /tmp/site.zip https://github.com/kobbi402/clips-preview/releases/download/site-2026-12-16/clips-static.zip
+          echo "a7f2c8fa483a8683a287d5e171ffb41bfcdd6e2cbaa6dff7907d48b42421b373  /tmp/site.zip" | sha256sum -c -
+      - name: unpack into app
+        run: |
+          rm -rf app
+          mkdir -p app
+          unzip -q /tmp/site.zip -d app
+          touch .nojekyll
+          test -f app/index.html
+          grep -q '/clips-preview/app/_next/' app/index.html
+          grep -q '/clips-preview/app/_next/' app/editor/index.html
+      - name: check every referenced asset exists
+        run: |
+          python3 - <<'PY'
+          import glob, os, re
+          missing = []
+          for html in glob.glob('app/**/*.html', recursive=True) + glob.glob('app/**/*.css', recursive=True):
+              text = open(html, encoding='utf-8', errors='ignore').read()
+              for ref in re.findall(r'/clips-preview/app/[A-Za-z0-9_./-]+', text):
+                  path = ref[len('/clips-preview/app'):]
+                  if not os.path.exists('app' + path):
+                      missing.append((html, ref))
+          if missing:
+              raise SystemExit('missing assets: %s' % missing[:20])
+          print('all referenced assets exist')
+          PY
+      - name: commit and push to main
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add app .nojekyll
+          git commit -m "Publish Clips static preview under app/"
+          git push origin HEAD:main
